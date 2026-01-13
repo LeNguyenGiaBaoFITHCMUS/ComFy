@@ -20,7 +20,7 @@ from arguments import parse_args
 from matplotlib import pyplot as plt
 #from comsim_onlysim2 import *
 from comsim  import *
-from onlysim import *
+# from onlysim import *
 args = parse_args()
 
 
@@ -107,15 +107,19 @@ datasetname, _ = os.path.splitext(args.dataset)
 
 ## For Community+SimilarityBased Rewiring ####
 algo_stime = time.time()
+# ComFy
 data,nmiscoremod_before = modify_graph(data,args.dataset,budget_edges_add,budget_edges_delete,seed)
+# FeaSt
+# data, nmiscoremod_before, nmiscoremod_after = modify_graph(data, args.dataset, budget_edges_add, budget_edges_delete, seed)
 algo_etime = time.time()
 rewire_time =  algo_etime - algo_stime
 print(f"Time Taken for Rewiring : {rewire_time}")
 
 
 newG = to_networkx(data, to_undirected=True)
-nxcg_G = nxcg.from_networkx(newG) 
-communities_after = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+# nxcg_G = nxcg.from_networkx(newG) 
+# communities_after = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+communities_after = list(nx.community.louvain_communities(newG, seed=seed))
 cluster_dict_after = {node: i for i, cluster in enumerate(communities_after) for node in cluster}
 cluster_list_after = [cluster_dict_after[node] for node in range(len(data.y))]
 nmiscoremod_after = NMI(cluster_list_after, data.y.cpu().numpy())

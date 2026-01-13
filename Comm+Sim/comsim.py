@@ -1,6 +1,6 @@
 import torch
 import networkx as nx
-import nx_cugraph as nxcg
+# import nx_cugraph as nxcg
 import numpy as np
 import pandas as pd
 import os
@@ -16,8 +16,9 @@ def modify_graph(data, dataset_name, budget_add, budget_delete, seed):
     print("=============================================================")
     print("Rewiring based on feature similarity...")
     G = to_networkx(data, to_undirected=True)
-    nxcg_G = nxcg.from_networkx(G) 
-    communities = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+    # nxcg_G = nxcg.from_networkx(G) 
+    # communities = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+    communities = list(nx.community.louvain_communities(G, seed=seed))
     cluster_dict_before = {node: i for i, cluster in enumerate(communities) for node in cluster}
     cluster_list_before = [cluster_dict_before[node] for node in range(len(data.y))]
     nmiscoremod_before = NMI(cluster_list_before, data.y.cpu().numpy())     

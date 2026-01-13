@@ -24,7 +24,7 @@ from train import *
 
 from sklearn.metrics.cluster import normalized_mutual_info_score as NMI
 
-import nx_cugraph as nxcg
+# import nx_cugraph as nxcg
 
 ######### Hyperparams to use #############
 #Cora --> Dropout = 0.4130296 ; LR = 0.01 ; Hidden_Dimension = 32
@@ -254,8 +254,9 @@ print()
 
 
 newG = to_networkx(data, to_undirected=True)
-nxcg_G = nxcg.from_networkx(newG) 
-communities_after = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+# nxcg_G = nxcg.from_networkx(newG) 
+# communities_after = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+communities_after = list(nx.community.louvain_communities(newG, seed=seed))
 cluster_dict_after = {node: i for i, cluster in enumerate(communities_after) for node in cluster}
 cluster_list_after = [cluster_dict_after[node] for node in range(len(data.y))]
 nmiscoremod_after = NMI(cluster_list_after, data.y.cpu().numpy())

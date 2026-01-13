@@ -1,0 +1,13 @@
+Metric,Value
+Dataset,Citeseer
+Number of Communities,38
+Edges to be Added,2000
+Edges to be Removed,2000
+Mean edges by cluster,0.0021284272871995575
+Covariance edges by cluster,0.00010463365938457873
+Mean edges intra-cluster,0.03465807046907419
+Covariance edges intra-cluster,0.0009286828389534813
+Mean edges inter-cluster,0.0003700681962874153
+Covariance edges inter-cluster,9.734140853178402e-07
+NMI before,0.32000240378789907
+NMI after,0.3400549267819509

@@ -1,5 +1,5 @@
 import networkx as nx
-import nx_cugraph as nxcg
+# import nx_cugraph as nxcg
 import numpy as np
 import pandas as pd
 import os
@@ -17,8 +17,9 @@ def modify_graph(data, dataset_name, budget_edges_add, budget_edges_delete, seed
     print("=============================================================")
     print("Rewiring based on feature similarity...")
     G = to_networkx(data, to_undirected=True)
-    nxcg_G = nxcg.from_networkx(G) 
-    communities = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+    # nxcg_G = nxcg.from_networkx(G) 
+    # communities = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+    communities = list(nx.community.louvain_communities(G, seed=seed))
     cluster_dict_before = {node: i for i, cluster in enumerate(communities) for node in cluster}
     cluster_list_before = [cluster_dict_before[node] for node in range(len(data.y))]
     nmiscoremod_before = NMI(cluster_list_before, data.y.cpu().numpy())     
@@ -94,8 +95,9 @@ def modify_graph(data, dataset_name, budget_edges_add, budget_edges_delete, seed
     print("similarity before and after",sim,sim2)
     pyg_data = from_networkx(G)
     newG = to_networkx(pyg_data, to_undirected=True)
-    nxcg_G = nxcg.from_networkx(newG) 
-    communities_after = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+    # nxcg_G = nxcg.from_networkx(newG) 
+    # communities_after = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+    communities_after = list(nx.community.louvain_communities(newG, seed=seed))
     cluster_dict_after = {node: i for i, cluster in enumerate(communities_after) for node in cluster}
     cluster_list_after = [cluster_dict_after[node] for node in range(len(data.y))]
     nmiscoremod_after = NMI(cluster_list_after, data.y.cpu().numpy())

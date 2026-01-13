@@ -12,7 +12,7 @@ from rewiring.sdrf import *
 from torch_geometric.utils import to_networkx,from_networkx,homophily
 import random
 from clustering import *
-import nx_cugraph as nxcg
+# import nx_cugraph as nxcg
 from sklearn.metrics.cluster import normalized_mutual_info_score as NMI
 
 def proxydelmin(data, nxgraph,seed, max_iterations):
@@ -672,8 +672,9 @@ def community_rewiring(data, seed, comm_delete, comm_add):
     initial_edges = graph.number_of_edges()
     
     # Perform community detection
-    nxcg_G = nxcg.from_networkx(graph) 
-    communities = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+    # nxcg_G = nxcg.from_networkx(graph) 
+    # communities = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+    communities = list(nx.community.louvain_communities(graph, seed=seed))
 
     cluster_dict = {node: i for i, cluster in enumerate(communities) for node in cluster}
     
@@ -749,8 +750,9 @@ def inverse_community_rewiring(data, seed, intra_delete, inter_add):
     initial_edges = graph.number_of_edges()
     
     # Perform community detection
-    nxcg_G = nxcg.from_networkx(graph) 
-    communities = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+    # nxcg_G = nxcg.from_networkx(graph) 
+    # communities = list(nx.community.louvain_communities(nxcg_G, seed=seed))
+    communities = list(nx.community.louvain_communities(graph, seed=seed))
 
     cluster_dict = {node: i for i, cluster in enumerate(communities) for node in cluster}
     

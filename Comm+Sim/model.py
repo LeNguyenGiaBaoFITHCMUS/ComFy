@@ -76,7 +76,8 @@ class GCN(nn.Module):
         for bn in self.bns:
             bn.reset_parameters()
 
-    def forward(self, x, edge_index):
+    # def forward(self, x, edge_index):
+    def forward(self, x, edge_index, p=0.0):
         for i, conv in enumerate(self.convs[:-1]):
             x = conv(x, edge_index)
             if self.use_bn:

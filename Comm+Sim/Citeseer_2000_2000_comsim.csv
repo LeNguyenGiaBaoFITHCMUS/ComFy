@@ -1,0 +1,14 @@
+Metric,Value
+Dataset,Citeseer
+Number of Communities,38
+Original Edge Count,3679
+Final Edge Count,4716
+Edges Modified,1037
+Edges to be Added (Budget),2000
+Edges to be Removed (Budget),2000
+Mean edges by cluster,0.004361091394654539
+Covariance edges by cluster,0.001054218127622854
+Mean edges intra-cluster,0.0677765981107619
+Covariance edges intra-cluster,0.013538898498386564
+Mean edges inter-cluster,0.0009332261667568449
+Covariance edges inter-cluster,0.00016823893234729564
